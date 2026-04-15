@@ -13,9 +13,9 @@ const slides = [
   {
     bg: '/images/bg2.avif',
     heading: 'WELCOME TO',
-    title: 'NAPOLEONS CASINOS',
+    title: 'CASINO PRIDE NEPAL',
     subtitle: '& EXCLUSIVE MEMBERS CLUB',
-    cta: 'SIGN UP FOR OFFERS',
+    cta: 'EXCLUSIVE OFFERS',
     ctaLink: '#',
   },
   {

@@ -1,141 +1,188 @@
 import React from 'react';
 
-const DiceSpinner = () => {
+const CUBE_SIZE = '8vh';
+const HALF = 'calc(8vh / 2)';
+
+const sides = [
+  {
+    cls: 'one',
+    transform: `translateY(${HALF}) rotateX(-90deg)`,
+    pip: `<circle cx='28' cy='28' r='6' fill='%23302322'/>`,
+  },
+  {
+    cls: 'two',
+    transform: `translateX(${HALF}) rotateY(-90deg)`,
+    pip: `<circle cx='12' cy='12' r='6' fill='%23302322'/><circle cx='44' cy='44' r='6' fill='%23302322'/>`,
+  },
+  {
+    cls: 'three',
+    transform: `translateZ(calc(${HALF} * -1)) rotateY(0deg)`,
+    pip: `<circle cx='12' cy='12' r='6' fill='%23302322'/><circle cx='28' cy='28' r='6' fill='%23302322'/><circle cx='44' cy='44' r='6' fill='%23302322'/>`,
+  },
+  {
+    cls: 'four',
+    transform: `translateZ(${HALF}) rotateY(0deg)`,
+    pip: `<circle cx='12' cy='12' r='6' fill='%23302322'/><circle cx='12' cy='44' r='6' fill='%23302322'/><circle cx='44' cy='12' r='6' fill='%23302322'/><circle cx='44' cy='44' r='6' fill='%23302322'/>`,
+  },
+  {
+    cls: 'five',
+    transform: `translateX(calc(${HALF} * -1)) rotateY(-90deg)`,
+    pip: `<circle cx='12' cy='12' r='6' fill='%23302322'/><circle cx='28' cy='28' r='6' fill='%23302322'/><circle cx='12' cy='44' r='6' fill='%23302322'/><circle cx='44' cy='12' r='6' fill='%23302322'/><circle cx='44' cy='44' r='6' fill='%23302322'/>`,
+  },
+  {
+    cls: 'six',
+    transform: `translateY(calc(${HALF} * -1)) rotateX(-90deg)`,
+    pip: `<circle cx='12' cy='12' r='6' fill='%23302322'/><circle cx='12' cy='28' r='6' fill='%23302322'/><circle cx='44' cy='28' r='6' fill='%23302322'/><circle cx='12' cy='44' r='6' fill='%23302322'/><circle cx='44' cy='12' r='6' fill='%23302322'/><circle cx='44' cy='44' r='6' fill='%23302322'/>`,
+  },
+];
+
+const pipUrl = (circles) =>
+  `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none'%3E${circles}%3C/svg%3E")`;
+
+const Side = ({ transform, pip }) => (
+  <div
+    style={{
+      position: 'absolute',
+      width: '100%',
+      height: '100%',
+      background: '#302322',
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      overflow: 'hidden',
+      transformStyle: 'preserve-3d',
+      transformOrigin: 'center center',
+      transform,
+    }}
+  >
+    {/* ivory face — mirrors .side:before */}
+    <div
+      style={{
+        position: 'absolute',
+        boxSizing: 'border-box',
+        width: '92%',
+        height: '92%',
+        background: '#e8e0d5',
+        borderRadius: '15%',
+      }}
+    />
+    {/* pip layer — mirrors .side:after */}
+    <div
+      style={{
+        position: 'absolute',
+        width: '100%',
+        height: '100%',
+        backgroundImage: pipUrl(pip),
+        backgroundSize: '100% 100%',
+        backgroundRepeat: 'no-repeat',
+      }}
+    />
+  </div>
+);
+
+const Dice = ({ animDuration, reverse }) => (
+  <div
+    style={{
+      position: 'absolute',
+      width: CUBE_SIZE,
+      height: CUBE_SIZE,
+      transformStyle: 'preserve-3d',
+      animation: `spinner ${animDuration}s linear infinite ${reverse ? 'reverse' : ''}`,
+      margin: `calc(${CUBE_SIZE} / 2)`,
+    }}
+  >
+    {sides.map((s) => (
+      <Side key={s.cls} transform={s.transform} pip={s.pip} />
+    ))}
+  </div>
+);
+
+export default function DiceSpinner() {
   return (
     <>
-      <style>
-        {`
-          @keyframes spinner {
-            0% {
-              transform: rotate3d(1, 1, 1, 0deg);
-            }
-            100% {
-              transform: rotate3d(1, 1, 1, 360deg);
-            }
-          }
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Arima:wght@400;700&display=swap');
 
-          @keyframes diceRotate {
-            0% {
-              transform: rotate(0deg);
-            }
-            100% {
-              transform: rotate(360deg);
-            }
-          }
-        `}
-      </style>
+        @keyframes spinner {
+          0%   { transform: rotate3d(1, 1, 1,   0deg); }
+          100% { transform: rotate3d(1, 1, 1, 360deg); }
+        }
+        @keyframes diceRotate {
+          0%   { transform: rotate(  0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      `}</style>
 
-      <div className="relative w-full h-full bg-[#302322] flex flex-col items-center justify-center p-2 rounded-2xl overflow-hidden">
-        {/* Background border effect */}
-        <div className="absolute inset-1 bg-[#e8e0d5] rounded-[30px] pointer-events-none" />
+     
+        {/* body:before — ivory rounded card */}
+        {/* <div
+          style={{
+            position: 'absolute',
+            inset: '14px',
+            background: '#e8e0d5',
+            borderRadius: '40px',
+            zIndex: 0,
+          }}
+        /> */}
 
-        {/* Header */}
-        <header className="relative z-10 text-center font-['Arima',sans-serif] text-[#302322] mb-2 scale-75">
-          <h1 className="text-[min(1.5vh,1.5vw)] font-normal leading-tight whitespace-nowrap">
-            Devils roll the dice
-          </h1>
-          <span className="text-[min(1vh,1vw)] whitespace-nowrap">
-            Cruel Summer — Taylor Swift
-          </span>
-        </header>
-
-        {/* Dice Container */}
-        <div 
-          className="relative w-[min(40vh,40vw)] aspect-square animate-[diceRotate_3s_linear_infinite]"
-          style={{ transformOrigin: 'center center' }}
+        {/* .dice-container */}
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 1,
+            width: `calc(${CUBE_SIZE} * 2.2)`,
+            height: `calc(${CUBE_SIZE} * 2.2)`,
+            transformOrigin: 'center center',
+            animation: 'diceRotate 3s linear infinite',
+          }}
         >
-          {/* Dice 1 */}
-          <div 
-            className="absolute top-0 w-[10vh] h-[10vh] animate-[spinner_3s_linear_infinite_reverse]"
-            style={{ transformStyle: 'preserve-3d' }}
-          >
-            <CubeSides />
+          {/* dice 1 — top-center, reverse */}
+          <div style={{ position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)' }}>
+            <Dice animDuration={3} reverse />
           </div>
 
-          {/* Dice 2 */}
-          <div 
-            className="absolute left-0 bottom-0 w-[10vh] h-[10vh] animate-[spinner_3.45s_linear_infinite_reverse]"
-            style={{ transformStyle: 'preserve-3d' }}
-          >
-            <CubeSides />
+          {/* dice 2 — bottom-left, reverse, ×1.15 slower */}
+          <div style={{ position: 'absolute', left: 0, bottom: 0 }}>
+            <Dice animDuration={3 * 1.15} reverse />
           </div>
 
-          {/* Dice 3 */}
-          <div 
-            className="absolute right-0 bottom-0 w-[10vh] h-[10vh] animate-[spinner_3s_linear_infinite]"
-            style={{ transformStyle: 'preserve-3d' }}
-          >
-            <CubeSides />
+          {/* dice 3 — bottom-right, normal */}
+          <div style={{ position: 'absolute', right: 0, bottom: 0 }}>
+            <Dice animDuration={3} reverse={false} />
           </div>
         </div>
-      </div>
+
+        {/* header */}
+        {/* <header
+          style={{
+            position: 'relative',
+            zIndex: 1,
+            textAlign: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            color: '#302322',
+            fontFamily: "'Arima', sans-serif",
+          }}
+        >
+          <h1
+            style={{
+              fontSize: `calc(${CUBE_SIZE} * 0.7)`,
+              lineHeight: 1.2,
+              fontWeight: 400,
+            }}
+          >
+            Devils roll the dice
+          </h1>
+          <span
+            style={{
+              fontSize: `calc(${CUBE_SIZE} * 0.2)`,
+            }}
+          >
+            Cruel Summer — Taylor Swift
+          </span>
+        </header> */}
+     
     </>
   );
-};
-
-// Cube face component with pip patterns
-const CubeSides = () => {
-  const halfSize = '5vh';
-
-  const pipStyle = (positions) => ({
-    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none'%3E${positions}%3C/svg%3E")`,
-    backgroundSize: '100% 100%',
-    width: '100%',
-    height: '100%',
-    position: 'absolute',
-  });
-
-  const pips = {
-    one: '<circle cx="28" cy="28" r="6" fill="%23302322"/>',
-    two: '<circle cx="12" cy="12" r="6" fill="%23302322"/><circle cx="44" cy="44" r="6" fill="%23302322"/>',
-    three: '<circle cx="12" cy="12" r="6" fill="%23302322"/><circle cx="28" cy="28" r="6" fill="%23302322"/><circle cx="44" cy="44" r="6" fill="%23302322"/>',
-    four: '<circle cx="12" cy="12" r="6" fill="%23302322"/><circle cx="12" cy="44" r="6" fill="%23302322"/><circle cx="44" cy="12" r="6" fill="%23302322"/><circle cx="44" cy="44" r="6" fill="%23302322"/>',
-    five: '<circle cx="12" cy="12" r="6" fill="%23302322"/><circle cx="28" cy="28" r="6" fill="%23302322"/><circle cx="12" cy="44" r="6" fill="%23302322"/><circle cx="44" cy="12" r="6" fill="%23302322"/><circle cx="44" cy="44" r="6" fill="%23302322"/>',
-    six: '<circle cx="12" cy="12" r="6" fill="%23302322"/><circle cx="12" cy="28" r="6" fill="%23302322"/><circle cx="44" cy="28" r="6" fill="%23302322"/><circle cx="12" cy="44" r="6" fill="%23302322"/><circle cx="44" cy="12" r="6" fill="%23302322"/><circle cx="44" cy="44" r="6" fill="%23302322"/>',
-  };
-
-  const sideClass = "absolute w-full h-full bg-[#302322] flex items-center justify-center overflow-hidden";
-  const innerClass = "absolute w-[92%] h-[92%] bg-[#e8e0d5] rounded-[15%]";
-
-  return (
-    <>
-      {/* Side 1 - One pip */}
-      <div className={sideClass} style={{ transform: `translateY(${halfSize}) rotateX(-90deg)` }}>
-        <div className={innerClass} />
-        <div style={pipStyle(pips.one)} />
-      </div>
-
-      {/* Side 2 - Two pips */}
-      <div className={sideClass} style={{ transform: `translateX(${halfSize}) rotateY(-90deg)` }}>
-        <div className={innerClass} />
-        <div style={pipStyle(pips.two)} />
-      </div>
-
-      {/* Side 3 - Three pips (back) */}
-      <div className={sideClass} style={{ transform: `translateZ(-${halfSize}) rotateY(0deg)` }}>
-        <div className={innerClass} />
-        <div style={pipStyle(pips.three)} />
-      </div>
-
-      {/* Side 4 - Four pips (front) */}
-      <div className={sideClass} style={{ transform: `translateZ(${halfSize}) rotateY(0deg)` }}>
-        <div className={innerClass} />
-        <div style={pipStyle(pips.four)} />
-      </div>
-
-      {/* Side 5 - Five pips */}
-      <div className={sideClass} style={{ transform: `translateX(-${halfSize}) rotateY(-90deg)` }}>
-        <div className={innerClass} />
-        <div style={pipStyle(pips.five)} />
-      </div>
-
-      {/* Side 6 - Six pips */}
-      <div className={sideClass} style={{ transform: `translateY(-${halfSize}) rotateX(-90deg)` }}>
-        <div className={innerClass} />
-        <div style={pipStyle(pips.six)} />
-      </div>
-    </>
-  );
-};
-
-export default DiceSpinner;
+}

@@ -11,7 +11,7 @@ const packages = [
     label: 'Premium Gaming',
     sublabel: 'Live Tables & Slots',
     desc: 'Enjoy Baccarat, Roulette, Flush, Marriage and more — all on world-class live tables with expert croupiers.',
-    bg: 'https://asset.montecarlosbm.com/styles/hotel_intro_left_image_webp/s3/media/orphea/place_du_casino_2020_0025.jpg.webp?h=74f5ab82&itok=MIh3bkA-',
+    bg: '/images/chose3.jpg',
   },
   {
     id: 2,
@@ -35,7 +35,7 @@ const packages = [
     label: 'Live Entertainment',
     sublabel: 'Music & Themed Nights',
     desc: 'From live bands to themed celebration nights — every evening at Casino Pride Nepal is an unforgettable event.',
-    bg: 'https://asset.montecarlosbm.com/styles/hotel_intro_left_image_webp/s3/media/orphea/place_du_casino_2020_0025.jpg.webp?h=74f5ab82&itok=MIh3bkA-',
+    bg: 'images/packages1.jpg',
   },
   {
     id: 5,
@@ -43,7 +43,7 @@ const packages = [
     label: 'Loyalty Rewards',
     sublabel: 'Points & VIP Perks',
     desc: 'Earn points with every visit. Redeem for dining, gaming credits, exclusive gifts and premium experiences.',
-    bg: 'https://asset.montecarlosbm.com/styles/hotel_intro_center_image_webp/s3/media/orphea/ca_gambling_european_room_0016_0.jpg.webp?h=df804d75&itok=O_taeqU5',
+    bg: '/images/packages2.webp',
   },
 ]
 
@@ -248,7 +248,7 @@ export default function Packages() {
   return (
     <div ref={sectionRef} className="bg-white">
       {/* Section header */}
-      <div className="relative py-12 md:py-20  overflow-hidden">
+      <div className="relative py-12 md:py-16  overflow-hidden">
         <div 
           className="absolute inset-0 z-0"
           style={{

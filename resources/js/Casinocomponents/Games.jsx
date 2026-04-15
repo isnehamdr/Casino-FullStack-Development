@@ -283,11 +283,11 @@ export default function GamesSection() {
         .search-input::placeholder { color: #9ca3af; }
       `}</style>
 
-      <section ref={sectionRef} className="py-10 md:py-16 lg:py-20 bg-white overflow-hidden">
+      <section ref={sectionRef} className="py-12 lg:py-24 bg-white overflow-hidden">
         {/* Header Row */}
         <div
           ref={headerRef}
-          className="flex flex-col md:flex-row md:items-center gap-4 md:gap-0 px-5 sm:px-8 md:px-10 lg:px-14 xl:px-20 mb-8 md:mb-10"
+          className="flex flex-col md:flex-row md:items-center gap-4 md:gap-0 px-4 sm:px-24 mb-8 md:mb-10"
         >
           {/* Left — label + title */}
           <div className="flex items-center gap-3 md:flex-1">
